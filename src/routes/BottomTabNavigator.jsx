@@ -6,7 +6,7 @@ import { HomeScreen } from '../views/HomeScreen';
 import { MesasScreen } from '../views/MesasScreen';
 import { MenuScreen } from '../views/MenuScreen';
 import { ReservacionesScreen } from '../views/ReservacionesScreen';
-import { PerfilScreen } from '../views/PerfilScreen';
+import { ModulosScreen } from '../views/ModulosScreen';
 import { useTheme } from '../hooks/useTheme';
 import { FONT_SIZE } from '../config/theme';
 
@@ -101,13 +101,13 @@ export const BottomTabNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="PerfilTab"
-        component={PerfilScreen}
+        name="MasTab"
+        component={ModulosScreen}
         options={{
-          tabBarLabel: 'Equipo',
+          tabBarLabel: 'Más',
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={focused ? 'people' : 'people-outline'}
+              name={focused ? 'apps' : 'apps-outline'}
               size={size + 2}
               color={color}
             />

@@ -11,6 +11,7 @@ import { useTheme } from '../hooks/useTheme';
 import { useAppSelector } from '../store';
 import { SPACING, FONT_SIZE } from '../config/theme';
 import { Ionicons } from '@expo/vector-icons';
+import { reglas } from '../config/validation';
 
 export const PedidoFormScreen = () => {
   const insets = useSafeAreaInsets();
@@ -156,7 +157,7 @@ export const PedidoFormScreen = () => {
         <CustomInput
           name="clienteNombre"
           control={control}
-          rules={{ required: 'El nombre del cliente es obligatorio' }}
+          rules={reglas.texto('El nombre del cliente', 3, 60)}
           label="Nombre o Referencia de Mesa"
           placeholder="Ej: Familia González / Barra 3"
           icon={<Ionicons name="person-outline" size={18} color={colors.textMuted} />}
@@ -166,7 +167,8 @@ export const PedidoFormScreen = () => {
           control={control}
           label="Cédula / Documento (Opcional)"
           placeholder="V-12345678"
-          keyboardType="numeric"
+          autoCapitalize="characters"
+          rules={reglas.cedula(false)}
           icon={<Ionicons name="card-outline" size={18} color={colors.textMuted} />}
         />
 

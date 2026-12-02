@@ -1,18 +1,19 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch } from 'react-native';
-import { HeaderBar } from '../components/HeaderBar';
+import { View, Text, StyleSheet, ScrollView, Switch } from 'react-native';
+import { ScreenHeader } from '../components/ScreenHeader';
+import { CustomButton } from '../components/CustomButton';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
 import { SPACING, FONT_SIZE } from '../config/theme';
 import { Ionicons } from '@expo/vector-icons';
 
 export const PerfilScreen = () => {
-  const { user, usuariosDisponibles, seleccionarUsuario } = useAuth();
+  const { user, usuariosDisponibles, cerrarSesion } = useAuth();
   const { colors, isDark, toggleTheme } = useTheme();
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <HeaderBar title="Perfil y Ajustes" subtitle="Gestión de roles y configuración del sistema" />
+      <ScreenHeader title="Mi Perfil" subtitle="Cuenta y ajustes del sistema" />
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {/* Switch Modo Claro / Modo Oscuro */}
@@ -72,70 +73,48 @@ export const PerfilScreen = () => {
           )}
         </View>
 
-        {/* Simulación de Usuarios / Integrantes del Proyecto */}
-        <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>
-          Simular Usuario (Integrantes del Proyecto)
-        </Text>
+        {/* Equipo del proyecto (solo lectura) */}
+        <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>Equipo del Proyecto</Text>
         <Text style={[styles.sectionSubtitle, { color: colors.textSecondary }]}>
-          Cambia de usuario para probar la aplicación con distintos roles del equipo:
+          Integrantes registrados en el sistema:
         </Text>
 
         <View style={[styles.usersList, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {usuariosDisponibles.map(u => {
-            const isSelected = user?.id === u.id;
+            const isSelf = user?.id === u.id;
             return (
-              <TouchableOpacity
+              <View
                 key={u.id}
                 style={[
                   styles.memberItem,
                   { borderBottomColor: colors.border },
-                  isSelected && { backgroundColor: isDark ? 'rgba(251, 191, 36, 0.12)' : '#fffbeb' }
+                  isSelf && { backgroundColor: isDark ? 'rgba(251, 191, 36, 0.12)' : '#fffbeb' }
                 ]}
-                onPress={() => seleccionarUsuario(u.id)}
               >
                 <View style={styles.memberLeft}>
-                  <View
-                    style={[
-                      styles.memberDot,
-                      { backgroundColor: isSelected ? colors.accent : colors.border }
-                    ]}
-                  />
+                  <View style={[styles.memberDot, { backgroundColor: isSelf ? colors.accent : colors.border }]} />
                   <View>
-                    <Text
-                      style={[
-                        styles.memberName,
-                        { color: colors.textPrimary },
-                        isSelected && { fontWeight: '800', color: isDark ? colors.accent : colors.primary }
-                      ]}
-                    >
-                      {u.nombre}
+                    <Text style={[styles.memberName, { color: colors.textPrimary }, isSelf && { fontWeight: '800' }]}>
+                      {u.nombre}{isSelf ? ' (usted)' : ''}
                     </Text>
-                    <Text style={[styles.memberDetails, { color: colors.textMuted }]}>
-                      C.I: {u.cedula} • {u.correo}
-                    </Text>
+                    <Text style={[styles.memberDetails, { color: colors.textMuted }]}>{u.correo}</Text>
                   </View>
                 </View>
-                <View
-                  style={[
-                    styles.roleBadge,
-                    { backgroundColor: isDark ? colors.surfaceAlt : colors.surfaceAlt },
-                    isSelected && { backgroundColor: isDark ? colors.accent : colors.primary }
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.roleBadgeText,
-                      { color: colors.textSecondary },
-                      isSelected && { color: isDark ? '#0f172a' : colors.textLight }
-                    ]}
-                  >
-                    {u.rol}
-                  </Text>
+                <View style={[styles.roleBadge, { backgroundColor: colors.surfaceAlt }]}>
+                  <Text style={[styles.roleBadgeText, { color: colors.textSecondary }]}>{u.rol}</Text>
                 </View>
-              </TouchableOpacity>
+              </View>
             );
           })}
         </View>
+
+        <CustomButton
+          title="Cerrar Sesión"
+          variant="danger"
+          onPress={cerrarSesion}
+          style={{ marginBottom: SPACING.lg }}
+          icon={<Ionicons name="log-out-outline" size={18} color="#ffffff" />}
+        />
 
         {/* Info del Proyecto Sociotecnológico */}
         <View style={[styles.projectInfoCard, { backgroundColor: colors.surfaceAlt, borderLeftColor: colors.accent }]}>

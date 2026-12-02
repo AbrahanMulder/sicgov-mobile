@@ -5,12 +5,14 @@ import { useAppSelector } from '../store';
 import { useTheme } from '../hooks/useTheme';
 import { SPACING, FONT_SIZE } from '../config/theme';
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 
 export const HeaderBar = ({
   title = 'Good Vibes Tapas & Bar',
   subtitle = 'SICGOV Mobile Suite'
 }) => {
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation();
   const { user } = useAppSelector(state => state.auth);
   const { isDark, colors, toggleTheme } = useTheme();
 
@@ -57,7 +59,7 @@ export const HeaderBar = ({
         </TouchableOpacity>
 
         {user && (
-          <View style={[
+          <TouchableOpacity activeOpacity={0.8} onPress={() => navigation.navigate('Perfil')} style={[
             styles.userBadge,
             {
               backgroundColor: isDark ? colors.surfaceAlt : 'rgba(255, 255, 255, 0.12)',
@@ -66,7 +68,7 @@ export const HeaderBar = ({
           ]}>
             <Text style={[styles.userName, { color: colors.textLight }]}>{user.nombre.split(' ')[0]}</Text>
             <Text style={[styles.userRole, { color: colors.accent }]}>{user.rol}</Text>
-          </View>
+          </TouchableOpacity>
         )}
       </View>
     </View>

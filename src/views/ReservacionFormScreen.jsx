@@ -10,6 +10,7 @@ import { crearReservacion } from '../store/slices/reservacionesSlice';
 import { useTheme } from '../hooks/useTheme';
 import { SPACING, FONT_SIZE } from '../config/theme';
 import { Ionicons } from '@expo/vector-icons';
+import { reglas, hoyISO } from '../config/validation';
 
 export const ReservacionFormScreen = () => {
   const insets = useSafeAreaInsets();
@@ -25,7 +26,7 @@ export const ReservacionFormScreen = () => {
       clienteCedula: '',
       telefono: '',
       personas: '2',
-      fecha: '2026-11-28',
+      fecha: hoyISO(),
       hora: '20:00',
       notas: ''
     }
@@ -105,7 +106,7 @@ export const ReservacionFormScreen = () => {
         <CustomInput
           name="clienteNombre"
           control={control}
-          rules={{ required: 'El nombre del cliente es obligatorio' }}
+          rules={reglas.nombre('El nombre del cliente', 3, 60)}
           label="Nombre del Cliente Titular"
           placeholder="Ej: Sofía Ramírez"
           icon={<Ionicons name="person-outline" size={18} color={colors.textMuted} />}
@@ -116,20 +117,21 @@ export const ReservacionFormScreen = () => {
             <CustomInput
               name="clienteCedula"
               control={control}
-              rules={{ required: 'Cédula requerida' }}
+              rules={reglas.cedula()}
               label="Cédula"
               placeholder="V-28000111"
-              keyboardType="numeric"
+              autoCapitalize="characters"
             />
           </View>
           <View style={{ flex: 1 }}>
             <CustomInput
               name="telefono"
               control={control}
-              rules={{ required: 'Teléfono requerido' }}
+              rules={reglas.telefono()}
               label="Teléfono"
               placeholder="0412-1234567"
               keyboardType="phone-pad"
+              maxLength={12}
             />
           </View>
         </View>
@@ -143,7 +145,7 @@ export const ReservacionFormScreen = () => {
             <CustomInput
               name="personas"
               control={control}
-              rules={{ required: 'Requerido' }}
+              rules={reglas.numero('Los comensales', 1, 20)}
               label="N° Comensales"
               placeholder="2"
               keyboardType="numeric"
@@ -154,7 +156,7 @@ export const ReservacionFormScreen = () => {
             <CustomInput
               name="hora"
               control={control}
-              rules={{ required: 'Hora requerida' }}
+              rules={reglas.hora()}
               label="Hora"
               placeholder="20:00"
               icon={<Ionicons name="time-outline" size={18} color={colors.textMuted} />}
@@ -165,7 +167,14 @@ export const ReservacionFormScreen = () => {
         <CustomInput
           name="fecha"
           control={control}
-          rules={{ required: 'Fecha requerida' }}
+          rules={{
+            ...reglas.fecha('La fecha'),
+            validate: v => {
+              const base = reglas.fecha('La fecha').validate(v);
+              if (base !== true) return base;
+              return v >= hoyISO() || 'La fecha no puede ser anterior a hoy';
+            },
+          }}
           label="Fecha de la Reserva"
           placeholder="AAAA-MM-DD"
           icon={<Ionicons name="calendar-outline" size={18} color={colors.textMuted} />}

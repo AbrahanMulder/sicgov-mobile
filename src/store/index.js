@@ -6,6 +6,11 @@ import menuReducer from './slices/menuSlice';
 import pedidosReducer from './slices/pedidosSlice';
 import reservacionesReducer from './slices/reservacionesSlice';
 import themeReducer from './slices/themeSlice';
+import empleadosReducer from './slices/empleadosSlice';
+import permisosReducer from './slices/permisosSlice';
+import insumosReducer from './slices/insumosSlice';
+import asistenciaReducer from './slices/asistenciaSlice';
+import promocionesReducer from './slices/promocionesSlice';
 
 export const store = configureStore({
   reducer: {
@@ -15,6 +20,11 @@ export const store = configureStore({
     pedidos: pedidosReducer,
     reservaciones: reservacionesReducer,
     theme: themeReducer,
+    empleados: empleadosReducer,
+    permisos: permisosReducer,
+    insumos: insumosReducer,
+    asistencia: asistenciaReducer,
+    promociones: promocionesReducer,
   },
 });
 

@@ -12,12 +12,17 @@ export const StatusBadge = ({ status, style }) => {
       case 'Listo':
       case 'Entregado':
       case 'Confirmada':
+      case 'Activo':
+      case 'Activa':
+      case 'Aprobado':
+      case 'Presente':
         return {
           bg: isDark ? 'rgba(52, 211, 153, 0.18)' : colors.successLight,
           text: colors.success,
         };
       case 'Preparando':
       case 'Pendiente':
+      case 'Tarde':
         return {
           bg: isDark ? 'rgba(251, 191, 36, 0.18)' : colors.warningLight,
           text: colors.warning,
@@ -25,6 +30,11 @@ export const StatusBadge = ({ status, style }) => {
       case 'Ocupada':
       case 'Cancelado':
       case 'Cancelada':
+      case 'Rechazado':
+      case 'Ausente':
+      case 'Inactivo':
+      case 'Vencida':
+      case 'Bajo stock':
         return {
           bg: isDark ? 'rgba(248, 113, 113, 0.18)' : colors.dangerLight,
           text: colors.danger,
